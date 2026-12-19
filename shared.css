@@ -6,10 +6,12 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --black: #111110;
-  --white: #F7F5F0;
-  --gray: #888884;
-  --border: #DDDBD4;
+  /* Donker thema — pas hier kleuren aan */
+  --bg: #141413;        /* achtergrond, net niet zwart */
+  --tekst: #ECEAE4;     /* hoofdtekst, gebroken wit */
+  --gray: #9A9893;      /* secundaire tekst */
+  --border: #4A4945;    /* scheidingslijnen */
+  --lijn: 1px dashed var(--border);
   --max: 680px;
   --accent: #888884;
 }
@@ -19,8 +21,8 @@ html { font-size: 16px; }
 body {
   font-family: 'DM Sans', sans-serif;
   font-weight: 400;
-  background: var(--white);
-  color: var(--black);
+  background: var(--bg);
+  color: var(--tekst);
   line-height: 1.6;
 }
 
@@ -64,7 +66,7 @@ nav {
 .nav-name {
   font-family: 'Instrument Serif', serif;
   font-size: 1.5rem;
-  color: var(--black);
+  color: var(--tekst);
   text-decoration: none;
 }
 
@@ -76,14 +78,13 @@ nav {
 }
 
 .nav-links a {
-  font-size: rem;
-  color: var(--gray);
+  font-size: 1rem;
+  color: var(--tekst);
   text-decoration: none;
   letter-spacing: 0.01em;
-  color: black;
 }
 
-.nav-links a:hover { color: var(--black); }
+.nav-links a:hover { color: var(--tekst); }
 
 /* ── MAIN ── */
 main {
@@ -95,7 +96,7 @@ main {
 /* ── PAGINA HEADER ── */
 .pagina-header {
   padding: 3rem 0 2.5rem;
-  border-bottom: 1px solid var(--border);
+  border-bottom: var(--lijn);
   margin-bottom: 3rem;
 }
 
@@ -109,7 +110,7 @@ main {
   margin-bottom: 1.5rem;
 }
 
-.terug:hover { color: var(--black); }
+.terug:hover { color: var(--tekst); }
 
 .accent-lijn {
   width: 2rem;
@@ -133,7 +134,6 @@ main {
   font-family: 'Instrument Serif', serif;
   font-size: clamp(1.8rem, 4vw, 2.4rem);
   font-weight: 400;
-  color: var(--black);
   line-height: 1.2;
   color: var(--accent);
 }
@@ -146,12 +146,12 @@ main {
   line-height: 1.4;
 }
 
-.hoofdstuk-nav .hnav-link:hover { color: var(--black); }
+.hoofdstuk-nav .hnav-link:hover { color: var(--tekst); }
 
 /* ── INDEX PAGINA ── */
 .intro {
   padding: 4rem 0 3rem;
-  border-bottom: 1px solid var(--border);
+  border-bottom: var(--lijn);
 }
 
 .intro h1 {
@@ -166,6 +166,7 @@ main {
 .intro h1 em {
   font-style: italic;
   color: var(--gray);
+  font-size: 0.78em;
 }
 
 .intro p {
@@ -188,12 +189,12 @@ main {
   display: block;
   text-decoration: none;
   color: inherit;
-  border-top: 1px solid var(--border);
+  border-top: var(--lijn);
   padding: 1.75rem 0;
   position: relative;
 }
 
-.hoofdstuk:last-child { border-bottom: 1px solid var(--border); }
+.hoofdstuk:last-child { border-bottom: var(--lijn); }
 
 .hoofdstuk::before {
   content: '';
@@ -268,14 +269,14 @@ main {
 
 .hoofdstuk.is-hovered-card .hoofdstuk-pijl {
   transform: translateX(4px);
-  color: var(--black);
+  color: var(--tekst);
 }
 
 /* ── SECTIES ── */
 .sectie {
   margin-top: 3rem;
   padding-top: 2rem;
-  border-top: 1px solid var(--border);
+  border-top: var(--lijn);
 }
 
 .sectie-titel {
@@ -296,16 +297,16 @@ main {
 
 .contact-links a {
   font-size: 1rem;
-  color: var(--black);
+  color: var(--tekst);
   text-decoration: none;
-  border-bottom: 1px solid var(--border);
+  border-bottom: var(--lijn);
   padding-bottom: 0.5rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.contact-links a:hover { border-bottom-color: var(--black); }
+.contact-links a:hover { border-bottom-color: var(--tekst); }
 
 .contact-links a span {
   font-size: 0.85rem;
@@ -316,7 +317,7 @@ main {
 .case {
   margin-bottom: 4rem;
   padding-bottom: 4rem;
-  border-bottom: 1px solid var(--border);
+  border-bottom: var(--lijn);
 }
 
 .case:last-child { border-bottom: none; }
@@ -381,7 +382,7 @@ main {
 .gallery {
   position: relative;
   width: 100%;
-  background: #1a1a18;
+  background: #0E0E0D;
   overflow: hidden;
   box-shadow: 6px 6px 14px rgba(0,0,0,0.32);
 }
@@ -454,9 +455,9 @@ main {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: rgba(0,0,0,0.15);
-  border: 0.5px solid rgba(0,0,0,0.2);
-  color: #111;
+  background: rgba(20,20,19,0.45);
+  border: 0.5px solid rgba(255,255,255,0.25);
+  color: var(--tekst);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -466,7 +467,7 @@ main {
   user-select: none;
 }
 
-.gallery-btn:hover { background: rgba(0,0,0,0.25); }
+.gallery-btn:hover { background: rgba(20,20,19,0.7); }
 .gallery-btn.hidden { opacity: 0; pointer-events: none; }
 .gallery-footer { display: none; }
 
@@ -516,7 +517,7 @@ main {
 .over-foto {
   width: 200px;
   aspect-ratio: 1;
-  background: #E0DDD6;
+  background: #2A2927;
   overflow: hidden;
   flex-shrink: 0;
   -webkit-mask-image: -webkit-radial-gradient(white, black);
@@ -544,12 +545,12 @@ footer {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  border-top: 1px solid var(--border);
+  border-top: var(--lijn);
 }
 
 footer p { font-size: 0.8rem; color: var(--gray); }
 footer a { font-size: 0.8rem; color: var(--gray); text-decoration: none; }
-footer a:hover { color: var(--black); }
+footer a:hover { color: var(--tekst); }
 .footer-btw { font-size: 0.7rem; color: var(--gray); }
 
 /* ── RESPONSIVE ── */
